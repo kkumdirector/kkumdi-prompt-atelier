@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Prompt Atelier — 무료 오프라인 이미지 프롬프트 제작기</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" id="homeBrand" href="#" aria-label="처음 화면으로 이동">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span><strong><b class="brand-prefix">꿈디</b> Prompt Atelier</strong><small>OFFLINE IMAGE DIRECTOR</small></span>
+    </a>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="kicker">복잡한 촬영·미술 용어를 몰라도 괜찮아요</p>
+        <h1>선택만 하면<br /><em>완성형 이미지 프롬프트</em></h1>
+      </div>
+      <p class="intro-copy">만들고 싶은 대상부터 차근차근 고르세요. 필요한 질문만 보여주고, 각 선택이 이미지에 어떤 영향을 주는지도 알려드립니다.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="builder" aria-label="프롬프트 옵션">
+        <div class="progress-wrap">
+          <div class="progress-label"><span id="progressText">1 / 6 · 무엇을 만들까요?</span><strong id="progressPercent">17%</strong></div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+        </div>
+
+        <nav class="steps" id="steps" aria-label="제작 단계"></nav>
+
+        <form id="promptForm">
+          <section class="step-panel active" data-step="subject">
+            <div class="panel-heading">
+              <span class="step-number">01</span>
+              <div><h2>무엇을 만들까요?</h2><p>대상을 선택하면 그 대상에 꼭 필요한 질문만 나타납니다.</p></div>
+            </div>
+            <div id="subjectType" class="visual-grid subject-grid"></div>
+            <div class="field-block">
+              <label for="idea">내가 떠올린 장면 <span class="optional">선택 입력</span></label>
+              <textarea id="idea" rows="3" placeholder="예: 비 오는 서울 골목에서 투명 우산을 든 여성"></textarea>
+              <p class="field-help">여기에 적은 문장은 그대로 프롬프트에 포함됩니다. 짧게 적어도 괜찮아요.</p>
+            </div>
+            <div id="dynamicSubjectFields" class="dynamic-fields"></div>
+          </section>
+
+          <section class="step-panel" data-step="style">
+            <div class="panel-heading">
+              <span class="step-number">02</span>
+              <div><h2>어떤 그림체인가요?</h2><p>스타일 하나만 잘 골라도 결과의 절반이 결정됩니다.</p></div>
+            </div>
+            <div class="field-block">
+              <label>표현 방식</label>
+              <div id="styleOptions" class="visual-grid style-grid"></div>
+            </div>
+            <div class="two-col">
+              <div class="field-block"><label>분위기</label><div id="moodOptions" class="chip-grid"></div></div>
+              <div class="field-block"><label>색감</label><div id="colorOptions" class="color-grid"></div></div>
+            </div>
+            <div class="field-block">
+              <label for="styleStrength">스타일 강도 <span id="styleStrengthValue" class="value-badge">균형</span></label>
+              <input id="styleStrength" type="range" min="1" max="3" value="2" />
+              <div class="range-labels strength-buttons">
+                <button type="button" data-strength="1">자연스럽게</button>
+                <button type="button" data-strength="2">균형</button>
+                <button type="button" data-strength="3">강렬하게</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="step-panel" data-step="scene">
+            <div class="panel-heading">
+              <span class="step-number">03</span>
+              <div><h2>어디에서, 언제인가요?</h2><p>공간과 시간은 이미지의 이야기와 색을 만듭니다.</p></div>
+            </div>
+            <div id="sceneFields"></div>
+          </section>
+
+          <section class="step-panel" data-step="camera">
+            <div class="panel-heading">
+              <span class="step-number">04</span>
+              <div><h2>어떻게 바라볼까요?</h2><p>어려운 카메라 용어 대신 결과가 어떻게 달라지는지 보여드려요.</p></div>
+            </div>
+            <div class="field-block"><label>화면에 얼마나 담을까요?</label><div id="shotOptions" class="visual-grid shot-grid"></div></div>
+            <div class="two-col">
+              <div class="field-block"><label>바라보는 높이</label><div id="angleOptions" class="chip-grid"></div></div>
+              <div class="field-block"><label>배경 선명도</label><div id="depthOptions" class="chip-grid"></div></div>
+            </div>
+            <div class="two-col">
+              <div class="field-block"><label>구도</label><div id="compositionOptions" class="chip-grid"></div></div>
+              <div class="field-block"><label>렌즈 느낌</label><div id="lensOptions" class="chip-grid"></div></div>
+            </div>
+          </section>
+
+          <section class="step-panel" data-step="light">
+            <div class="panel-heading">
+              <span class="step-number">05</span>
+              <div><h2>빛과 디테일을 정해요</h2><p>조명은 같은 장면도 따뜻하거나 극적으로 바꿉니다.</p></div>
+            </div>
+            <div class="field-block"><label>조명</label><div id="lightOptions" class="visual-grid light-grid"></div></div>
+            <div class="two-col">
+              <div class="field-block"><label>디테일 수준</label><div id="detailOptions" class="chip-grid"></div></div>
+              <div class="field-block"><label>화면 비율</label><div id="ratioOptions" class="ratio-grid"></div></div>
+            </div>
+            <div class="field-block">
+              <label for="extra">추가하고 싶은 내용 <span class="optional">선택 입력</span></label>
+              <input id="extra" type="text" placeholder="예: 머리카락이 바람에 날림, 작은 반딧불이" />
+            </div>
+          </section>
+
+          <section class="step-panel" data-step="avoid">
+            <div class="panel-heading">
+              <span class="step-number">06</span>
+              <div><h2>원하지 않는 것을 빼요</h2><p>AI가 자주 만드는 실수나 피하고 싶은 요소를 선택하세요.</p></div>
+            </div>
+            <div id="negativeOptions" class="check-grid"></div>
+            <div class="field-block">
+              <label for="negativeExtra">직접 추가 <span class="optional">선택 입력</span></label>
+              <input id="negativeExtra" type="text" placeholder="예: 모자, 붉은색, 복잡한 배경" />
+            </div>
+          </section>
+
+          <div class="form-nav">
+            <button id="prevButton" class="button ghost" type="button">← 이전</button>
+            <button id="homeButton" class="button ghost home-nav-button" type="button">⌂ HOME · 처음으로</button>
+            <button id="nextButton" class="button primary" type="button">다음 단계 →</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="result" aria-label="생성된 프롬프트">
+        <div class="result-sticky">
+          <div class="result-head">
+            <div><span class="eyebrow">LIVE PROMPT</span><h2 id="resultTitle">새 프롬프트 시작</h2></div>
+            <button id="resetButton" class="icon-button" type="button" title="처음부터 다시">↻</button>
+          </div>
+
+          <div class="result-empty" id="resultEmpty">
+            <h3>새 프롬프트를 시작하세요</h3>
+            <p>첫 단계에서 만들고 싶은 대상을 선택하면 이곳에 프롬프트가 나타납니다.</p>
+            <button id="startPromptButton" class="start-prompt-button" type="button">첫 단계로 이동 ↓</button>
+          </div>
+
+          <div class="summary-card" id="summaryCard"></div>
+
+          <div class="draft-notice" id="draftNotice">
+            <strong id="draftProgress">1 / 6 · 작성 중</strong>
+            <span id="draftHelp">단계를 진행하면 내용이 차례로 추가됩니다.</span>
+          </div>
+
+          <div class="language-tabs" role="tablist">
+            <button class="language-tab active" data-language="en" type="button">English <span>추천</span></button>
+            <button class="language-tab" data-language="ko" type="button">한국어</button>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-toolbar"><span>메인 프롬프트</span><span id="wordCount">0 words</span></div>
+            <textarea id="promptOutput" readonly></textarea>
+            <button class="copy-button" data-copy="promptOutput" type="button">복사</button>
+          </div>
+
+          <div class="prompt-card negative-card">
+            <div class="prompt-toolbar"><span>네거티브 프롬프트</span><span>선택 사항</span></div>
+            <textarea id="negativeOutput" readonly></textarea>
+            <button class="copy-button" data-copy="negativeOutput" type="button">복사</button>
+          </div>
+
+          <p class="ratio-note" id="ratioNote"></p>
+
+          <div class="result-actions">
+            <button id="copyAllButton" class="button primary" type="button">전체 프롬프트 복사</button>
+            <button id="downloadButton" class="button download-action" type="button">↓ TXT 저장 위치 선택</button>
+          </div>
+          <div class="preset-row">
+            <button id="savePresetButton" class="text-button" type="button">＋ 현재 설정 보관</button>
+            <button id="openPresetsButton" class="text-button" type="button">보관함 <span id="presetCount">0</span></button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="presetDialog">
+    <div class="dialog-head"><div><span class="eyebrow">MY LIBRARY</span><h2>저장한 설정</h2></div><button id="closeDialog" class="icon-button" type="button">×</button></div>
+    <div id="presetList" class="preset-list"></div>
+    <div class="dialog-actions">
+      <button id="exportSettings" class="button secondary" type="button">모두 파일로 내보내기</button>
+      <label class="button secondary file-button" for="importSettings">파일에서 가져오기</label>
+      <input id="importSettings" type="file" accept="application/json" hidden />
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
